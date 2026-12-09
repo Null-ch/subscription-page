@@ -12,24 +12,6 @@ body {
     --mantine-color-body: #100f0e;
 }
 
-.subscription-header {
-    padding-block: clamp(24px, 5vw, 52px) 20px;
-}
-
-.subscription-brand {
-    color: #eeece6;
-    font: 400 clamp(25px, 4vw, 31px) / 1.15 Georgia, serif;
-    letter-spacing: -0.035em;
-    overflow-wrap: anywhere;
-}
-
-.subscription-logo {
-    width: 40px;
-    height: 40px;
-    flex-shrink: 0;
-    border-radius: 12px;
-}
-
 .subscription-overview {
     padding: clamp(16px, 4vw, 26px);
     border: 1px solid var(--mantine-color-dark-5);

@@ -1,4 +1,4 @@
-import { Box, Center, Container, Group, Image, Stack, Title } from '@mantine/core'
+import { Center, Container, Group, Stack, Title } from '@mantine/core'
 import { TSubscriptionPagePlatformKey } from '@remnawave/subscription-page-types'
 
 import {
@@ -15,7 +15,7 @@ import {
 } from '@widgets/main'
 import { useAppConfig, useAppConfigStoreActions, useCurrentLang } from '@entities/app-config-store'
 import { LanguagePicker } from '@shared/ui/language-picker/language-picker.shared'
-import { Page, RemnawaveLogo } from '@shared/ui'
+import { Page } from '@shared/ui'
 
 interface IMainPageComponentProps {
     isMobile: boolean
@@ -42,13 +42,9 @@ export const MainPageComponent = ({ isMobile, platform }: IMainPageComponentProp
     const { setLanguage } = useAppConfigStoreActions()
 
     const brandName = config.brandingSettings.title
-    let hasCustomLogo = !!config.brandingSettings.logoUrl
-
-    if (hasCustomLogo) {
-        if (config.brandingSettings.logoUrl.includes('docs.rw')) {
-            hasCustomLogo = false
-        }
-    }
+    const { hideGetLinkButton } = config.baseSettings
+    const { supportUrl } = config.brandingSettings
+    const hasSubscriptionActions = !hideGetLinkButton || supportUrl !== ''
 
     const hasPlatformApps: Record<TSubscriptionPagePlatformKey, boolean> = {
         ios: Boolean(config.platforms.ios?.apps.length),
@@ -67,45 +63,37 @@ export const MainPageComponent = ({ isMobile, platform }: IMainPageComponentProp
 
     return (
         <Page>
-            <Box className="subscription-header" component="header">
-                <Container maw={760} px={{ base: 'md', sm: 'lg', md: 'xl' }}>
-                    <Group justify="space-between" wrap="nowrap">
-                        <Group gap="sm" style={{ userSelect: 'none' }} wrap="nowrap">
-                            {hasCustomLogo ? (
-                                <Image
-                                    alt=""
-                                    className="subscription-logo"
-                                    fit="contain"
-                                    src={config.brandingSettings.logoUrl}
-                                />
-                            ) : (
-                                <RemnawaveLogo c="white" size={28} />
-                            )}
-                            <span className="subscription-brand">{brandName}</span>
-                        </Group>
-
-                        <SubscriptionLinkWidget
-                            hideGetLink={config.baseSettings.hideGetLinkButton}
-                            supportUrl={config.brandingSettings.supportUrl}
-                        />
-                    </Group>
-                </Container>
-            </Box>
-
             <Container
                 maw={760}
                 px={{ base: 'md', sm: 'lg', md: 'xl' }}
                 pb="xl"
-                pt="xs"
+                pt={{ base: 'lg', sm: 'xl' }}
                 style={{ position: 'relative', zIndex: 1 }}
             >
                 <Stack gap="lg">
-                    {SubscriptionInfoBlockRenderer && (
-                        <Stack className="subscription-overview" gap="md">
-                            <Title className="subscription-heading" order={1} size="h2">
-                                {config.baseSettings.metaTitle || brandName}
-                            </Title>
-                            <SubscriptionInfoBlockRenderer isMobile={isMobile} />
+                    {(SubscriptionInfoBlockRenderer || hasSubscriptionActions) && (
+                        <Stack
+                            className={
+                                SubscriptionInfoBlockRenderer ? 'subscription-overview' : undefined
+                            }
+                            gap="md"
+                        >
+                            <Group gap="xs" justify="space-between">
+                                {SubscriptionInfoBlockRenderer && (
+                                    <Title className="subscription-heading" order={1} size="h2">
+                                        {config.baseSettings.metaTitle || brandName}
+                                    </Title>
+                                )}
+                                {hasSubscriptionActions && (
+                                    <SubscriptionLinkWidget
+                                        hideGetLink={hideGetLinkButton}
+                                        supportUrl={supportUrl}
+                                    />
+                                )}
+                            </Group>
+                            {SubscriptionInfoBlockRenderer && (
+                                <SubscriptionInfoBlockRenderer isMobile={isMobile} />
+                            )}
                         </Stack>
                     )}
 
