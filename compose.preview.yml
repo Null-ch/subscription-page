@@ -1,0 +1,29 @@
+name: nulls-subpage-preview
+services:
+  subscription-page:
+    image: nulls-vpn/subscription-page:local
+    build: .
+    environment:
+      REMNAWAVE_PANEL_URL: http://preview-panel:3000
+      REMNAWAVE_API_TOKEN: local-preview
+    depends_on:
+      preview-panel:
+        condition: service_healthy
+  preview-panel:
+    image: node:24.22-trixie-slim
+    command: ["node", "/preview/panel.mjs"]
+    ports:
+      - "127.0.0.1:3334:8080"
+    volumes:
+      - ./preview/panel.mjs:/preview/panel.mjs:ro
+      - type: bind
+        source: ${SUBPAGE_CONFIG_FILE:-../subpage-0001.json}
+        target: /preview/subpage.json
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 2s
+      timeout: 2s
+      retries: 10

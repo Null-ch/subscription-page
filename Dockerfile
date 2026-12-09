@@ -1,3 +1,10 @@
+FROM node:24.22-trixie-slim AS frontend-build
+WORKDIR /opt/app
+COPY frontend/package*.json ./
+RUN npm ci --legacy-peer-deps --prefer-offline --no-audit --no-fund
+COPY frontend/ .
+RUN npm run start:build
+
 FROM node:24.22-trixie-slim AS backend-build
 WORKDIR /opt/app
 
@@ -5,7 +12,7 @@ COPY backend/package*.json ./
 COPY backend/tsconfig.json ./
 COPY backend/tsconfig.build.json ./
 
-RUN npm ci --prefer-offline --no-audit --no-fund
+RUN npm ci --legacy-peer-deps --prefer-offline --no-audit --no-fund
 
 COPY backend/ .
 
@@ -28,7 +35,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf 
 
 COPY --from=backend-build /opt/app/dist ./dist
 
-COPY frontend/dist/ ./frontend/
+COPY --from=frontend-build /opt/app/dist ./frontend/
 COPY backend/ecosystem.config.js ./
 COPY backend/docker-entrypoint.sh ./
 

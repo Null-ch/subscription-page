@@ -1,5 +1,5 @@
 .modalContent {
-    background: rgba(22, 27, 35, 0.95);
+    background: var(--mantine-color-dark-7);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -14,7 +14,28 @@
     color: white;
 }
 
-.actionIcon {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+.linkButton {
+    min-height: 40px;
+    padding-inline: 12px;
+    background: #eeece6;
+    color: #171612;
+    border-color: transparent;
+}
+
+.linkButton:hover {
+    background: #dcd9d0;
+    color: #171612;
+}
+
+.supportButton {
+    background: var(--mantine-color-dark-7);
+    border-color: var(--mantine-color-dark-5);
+    color: #eeece6;
+}
+
+@media (max-width: 380px) {
+    .linkButton {
+        padding-inline: 8px;
+        font-size: 12px;
+    }
 }

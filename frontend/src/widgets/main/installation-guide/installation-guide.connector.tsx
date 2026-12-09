@@ -134,11 +134,12 @@ export const InstallationGuideConnector = (props: IProps) => {
                                 dangerouslySetInnerHTML={{
                                     __html: getIconFromLibrary(button.svgIconKey, svgLibrary)
                                 }}
-                                style={{ display: 'flex', alignItems: 'center' }}
+                                className={classes.buttonIcon}
                             />
                         }
                         onClick={() => handleButtonClick(button)}
-                        radius="md"
+                        className={classes.guideAction}
+                        radius="xl"
                         variant={variant}
                     >
                         {t(button.text)}
@@ -151,7 +152,7 @@ export const InstallationGuideConnector = (props: IProps) => {
     const getIcon = (iconKey: string) => getIconFromLibrary(iconKey, svgLibrary)
 
     return (
-        <Card p={{ base: 'sm', xs: 'md', sm: 'lg', md: 'xl' }} radius="lg">
+        <Card p={{ base: 'sm', xs: 'md', sm: 'lg' }} radius={26}>
             <Stack gap="md">
                 <Group gap="sm" justify="space-between">
                     <Title c="white" fw={600} order={4}>
@@ -203,10 +204,10 @@ export const InstallationGuideConnector = (props: IProps) => {
 
                                 return (
                                     <UnstyledButton
+                                        aria-pressed={isActive}
                                         className={clsx(
                                             classes.appButton,
-                                            isActive && classes.appButtonActive,
-                                            app.featured && classes.appButtonFeatured
+                                            isActive && classes.appButtonActive
                                         )}
                                         key={app.name}
                                         onClick={() => {
@@ -214,13 +215,10 @@ export const InstallationGuideConnector = (props: IProps) => {
                                             setSelectedAppIndex(index)
                                         }}
                                     >
-                                        {app.featured && <span className={classes.featuredBadge} />}
                                         {hasIcon && (
                                             <span
-                                                className={clsx(
-                                                    classes.bgIcon,
-                                                    isActive && classes.bgIconActive
-                                                )}
+                                                aria-hidden="true"
+                                                className={classes.appIcon}
                                                 dangerouslySetInnerHTML={{
                                                     __html: getIconFromLibrary(
                                                         app.svgIconKey!,
@@ -230,6 +228,7 @@ export const InstallationGuideConnector = (props: IProps) => {
                                             />
                                         )}
                                         <span className={classes.appName}>{app.name}</span>
+                                        {app.featured && <span className={classes.featuredBadge} />}
                                     </UnstyledButton>
                                 )
                             })}

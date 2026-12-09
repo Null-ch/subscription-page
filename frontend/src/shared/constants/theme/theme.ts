@@ -6,8 +6,8 @@ export const theme = createTheme({
     components,
     cursorType: 'pointer',
     fontFamily:
-        'Montserrat, Vazirmatn, Apple Color Emoji, Noto Sans SC, Twemoji Country Flags, sans-serif',
-    fontFamilyMonospace: 'Fira Mono, monospace',
+        '-apple-system, BlinkMacSystemFont, Segoe UI, Twemoji Country Flags, sans-serif',
+    fontFamilyMonospace: 'ui-monospace, SFMono-Regular, Consolas, monospace',
     breakpoints: {
         xs: '25em',
         sm: '30em',
@@ -20,21 +20,33 @@ export const theme = createTheme({
     },
     scale: 1,
     fontSmoothing: true,
-    focusRing: 'never',
-    white: '#ffffff',
+    white: '#f2efe8',
     black: '#24292f',
     colors: {
         dark: [
-            '#c9d1d9',
-            '#b1bac4',
-            '#8b949e',
-            '#6e7681',
-            '#484f58',
-            '#30363d',
-            '#21262d',
-            '#161b22',
-            '#0d1117',
-            '#010409'
+            '#eeece6',
+            '#ccc9c1',
+            '#a6a39c',
+            '#89857e',
+            '#56534e',
+            '#383530',
+            '#25231f',
+            '#1b1a18',
+            '#100f0e',
+            '#0a0908'
+        ],
+
+        cyan: [
+            '#e4f5eb',
+            '#c7e9d8',
+            '#9fd8bb',
+            '#79c9a2',
+            '#58b789',
+            '#399d70',
+            '#29835b',
+            '#1f6949',
+            '#124d36',
+            '#103b2c'
         ],
 
         blue: [
@@ -91,7 +103,6 @@ export const theme = createTheme({
     autoContrast: true,
     luminanceThreshold: 0.3,
     headings: {
-        fontFamily: 'Unbounded, Vazirmatn, Apple Color Emoji, Noto Sans SC, sans-serif',
         fontWeight: '600'
     },
     defaultRadius: 'md'

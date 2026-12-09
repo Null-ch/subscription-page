@@ -25,7 +25,7 @@ interface IProps {
 }
 
 export const SubscriptionLinkWidget = ({ supportUrl, hideGetLink }: IProps) => {
-    const { t, baseTranslations } = useTranslation()
+    const { t, baseTranslations, currentLang } = useTranslation()
     const subscription = useSubscription()
     const clipboard = useClipboard({ timeout: 10000 })
 
@@ -43,47 +43,22 @@ export const SubscriptionLinkWidget = ({ supportUrl, hideGetLink }: IProps) => {
         clipboard.copy(subscriptionUrl)
     }
 
-    const renderSupportLink = (supportUrl: string) => {
-        const iconConfig = {
-            't.me': { icon: IconBrandTelegram, color: '#0088cc' },
-            'discord.com': { icon: IconBrandDiscord, color: '#5865F2' },
-            'vk.com': { icon: IconBrandVk, color: '#0077FF' }
-        }
-
-        const matchedPlatform = Object.entries(iconConfig).find(([domain]) =>
-            supportUrl.includes(domain)
-        )
-
-        const { icon: Icon, color } = matchedPlatform
-            ? matchedPlatform[1]
-            : { icon: IconMessageChatbot, color: 'cyan' }
-
-        return (
-            <ActionIcon
-                c={color}
-                component="a"
-                href={supportUrl}
-                radius="md"
-                rel="noopener noreferrer"
-                size="xl"
-                style={{
-                    background: 'rgba(255, 255, 255, 0.02)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)'
-                }}
-                target="_blank"
-                variant="default"
-            >
-                <Icon />
-            </ActionIcon>
-        )
+    const supportIcons = {
+        't.me': IconBrandTelegram,
+        'discord.com': IconBrandDiscord,
+        'vk.com': IconBrandVk
     }
+    const SupportIcon =
+        Object.entries(supportIcons).find(([domain]) => supportUrl.includes(domain))?.[1] ??
+        IconMessageChatbot
+    const supportLabel = currentLang === 'ru' ? '?????????' : 'Support'
 
     const handleGetLink = () => {
         vibrate('tap')
 
         const subscriptionQrCode = renderSVG(subscriptionUrl, {
-            whiteColor: '#161B22',
-            blackColor: '#22d3ee'
+            whiteColor: '#f2efe8',
+            blackColor: '#100f0e'
         })
 
         modals.open({
@@ -124,18 +99,33 @@ export const SubscriptionLinkWidget = ({ supportUrl, hideGetLink }: IProps) => {
     return (
         <Group gap="xs" ml="auto" wrap="nowrap">
             {!hideGetLink && (
-                <ActionIcon
-                    className={classes.actionIcon}
+                <Button
+                    className={classes.linkButton}
+                    leftSection={<IconLink size={17} stroke={1.7} />}
                     onClick={handleGetLink}
-                    radius="md"
-                    size="xl"
+                    radius="xl"
                     variant="default"
                 >
-                    <IconLink />
-                </ActionIcon>
+                    {t(baseTranslations.getLink)}
+                </Button>
             )}
 
-            {supportUrl !== '' && renderSupportLink(supportUrl)}
+            {supportUrl !== '' && (
+                <ActionIcon
+                    aria-label={supportLabel}
+                    className={classes.supportButton}
+                    component="a"
+                    href={supportUrl}
+                    radius="xl"
+                    rel="noopener noreferrer"
+                    size={40}
+                    target="_blank"
+                    title={supportLabel}
+                    variant="default"
+                >
+                    <SupportIcon size={18} stroke={1.7} />
+                </ActionIcon>
+            )}
         </Group>
     )
 }

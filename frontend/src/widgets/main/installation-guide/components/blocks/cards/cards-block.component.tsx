@@ -1,7 +1,6 @@
 import { Card, Group, Stack, Text, Title } from '@mantine/core'
 
-import { getColorGradient, getLocalizedText } from '@shared/utils/config-parser'
-import { ThemeIconShared } from '@shared/ui'
+import { getLocalizedText } from '@shared/utils/config-parser'
 
 import { IBlockRendererProps } from '../renderer-block.interface'
 import classes from './cards-block.module.css'
@@ -16,8 +15,6 @@ export const CardsBlockRenderer = ({
     return (
         <Stack gap="sm">
             {blocks.map((block, index) => {
-                const gradientStyle = getColorGradient(block.svgIconColor)
-
                 return (
                     <Card
                         className={classes.root}
@@ -26,18 +23,16 @@ export const CardsBlockRenderer = ({
                         radius="lg"
                     >
                         <Group align="flex-start" gap={isMobile ? 'sm' : 'md'} wrap="nowrap">
-                            <ThemeIconShared
-                                getIconFromLibrary={getIconFromLibrary}
-                                gradientStyle={gradientStyle}
-                                isMobile={isMobile}
-                                svgIconColor={block.svgIconColor}
-                                svgIconKey={block.svgIconKey}
+                            <span
+                                aria-hidden="true"
+                                className={classes.stepIcon}
+                                dangerouslySetInnerHTML={{ __html: getIconFromLibrary(block.svgIconKey) }}
                             />
                             <Stack gap={isMobile ? 'xs' : 'sm'} style={{ flex: 1, minWidth: 0 }}>
                                 <Title
                                     c="white"
                                     fw={600}
-                                    order={6}
+                                    order={5}
                                     style={{ wordBreak: 'break-word' }}
                                 >
                                     <span
@@ -48,6 +43,7 @@ export const CardsBlockRenderer = ({
                                 </Title>
 
                                 <Text
+                                    c="dimmed"
                                     size={isMobile ? 'xs' : 'sm'}
                                     style={{ whiteSpace: 'pre-line', lineHeight: 1.6 }}
                                 >

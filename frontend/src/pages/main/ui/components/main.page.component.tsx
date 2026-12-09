@@ -67,32 +67,21 @@ export const MainPageComponent = ({ isMobile, platform }: IMainPageComponentProp
 
     return (
         <Page>
-            <Box className="header-wrapper" py="md">
-                <Container maw={1200} px={{ base: 'md', sm: 'lg', md: 'xl' }}>
-                    <Group justify="space-between">
+            <Box className="subscription-header" component="header">
+                <Container maw={760} px={{ base: 'md', sm: 'lg', md: 'xl' }}>
+                    <Group justify="space-between" wrap="nowrap">
                         <Group gap="sm" style={{ userSelect: 'none' }} wrap="nowrap">
                             {hasCustomLogo ? (
                                 <Image
-                                    alt="logo"
+                                    alt=""
+                                    className="subscription-logo"
                                     fit="contain"
                                     src={config.brandingSettings.logoUrl}
-                                    style={{
-                                        width: '32px',
-                                        height: '32px',
-                                        flexShrink: 0
-                                    }}
                                 />
                             ) : (
-                                <RemnawaveLogo c="cyan" size={32} />
+                                <RemnawaveLogo c="white" size={28} />
                             )}
-                            <Title
-                                c={hasCustomLogo ? 'white' : 'cyan'}
-                                fw={700}
-                                order={4}
-                                size="lg"
-                            >
-                                {brandName}
-                            </Title>
+                            <span className="subscription-brand">{brandName}</span>
                         </Group>
 
                         <SubscriptionLinkWidget
@@ -104,14 +93,20 @@ export const MainPageComponent = ({ isMobile, platform }: IMainPageComponentProp
             </Box>
 
             <Container
-                maw={1200}
+                maw={760}
                 px={{ base: 'md', sm: 'lg', md: 'xl' }}
-                py="xl"
+                pb="xl"
+                pt="xs"
                 style={{ position: 'relative', zIndex: 1 }}
             >
-                <Stack gap="xl">
+                <Stack gap="lg">
                     {SubscriptionInfoBlockRenderer && (
-                        <SubscriptionInfoBlockRenderer isMobile={isMobile} />
+                        <Stack className="subscription-overview" gap="md">
+                            <Title className="subscription-heading" order={1} size="h2">
+                                {config.baseSettings.metaTitle || brandName}
+                            </Title>
+                            <SubscriptionInfoBlockRenderer isMobile={isMobile} />
+                        </Stack>
                     )}
 
                     {atLeastOnePlatformApp && (
