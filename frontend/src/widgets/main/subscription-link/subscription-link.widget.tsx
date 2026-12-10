@@ -97,7 +97,7 @@ export const SubscriptionLinkWidget = ({ supportUrl, hideGetLink }: IProps) => {
     }
 
     return (
-        <Group gap="xs" ml="auto" wrap="nowrap">
+        <Group gap="xs" justify="center" ml={{ base: 0, sm: 'auto' }}>
             {!hideGetLink && (
                 <Button
                     className={classes.linkButton}

@@ -1,4 +1,4 @@
-import { Center, Container, Group, Stack, Title } from '@mantine/core'
+import { Center, Container, Flex, Stack, Title } from '@mantine/core'
 import { TSubscriptionPagePlatformKey } from '@remnawave/subscription-page-types'
 
 import {
@@ -78,9 +78,19 @@ export const MainPageComponent = ({ isMobile, platform }: IMainPageComponentProp
                             }
                             gap="md"
                         >
-                            <Group gap="xs" justify="space-between">
+                            <Flex
+                                align="center"
+                                gap="xs"
+                                justify={{ base: 'center', sm: 'space-between' }}
+                                wrap="wrap"
+                            >
                                 {SubscriptionInfoBlockRenderer && (
-                                    <Title className="subscription-heading" order={1} size="h2">
+                                    <Title
+                                        className="subscription-heading"
+                                        order={1}
+                                        size="h2"
+                                        ta={{ base: 'center', sm: 'start' }}
+                                    >
                                         {config.baseSettings.metaTitle || brandName}
                                     </Title>
                                 )}
@@ -90,7 +100,7 @@ export const MainPageComponent = ({ isMobile, platform }: IMainPageComponentProp
                                         supportUrl={supportUrl}
                                     />
                                 )}
-                            </Group>
+                            </Flex>
                             {SubscriptionInfoBlockRenderer && (
                                 <SubscriptionInfoBlockRenderer isMobile={isMobile} />
                             )}
